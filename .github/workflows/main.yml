@@ -32,26 +32,3 @@ jobs:
       - name: Run tests
         run: |
           tox
-
-      - name: Send coverage report
-        run: |
-          coveralls
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          COVERALLS_FLAG_NAME: ${{ matrix.python-version }}
-          COVERALLS_PARALLEL: true
-          COVERALLS_SERVICE_NAME: github
-
-  coveralls:
-    name: Finish Coveralls
-    needs: test
-    runs-on: ubuntu-24.04
-    container: python:3-slim
-
-    steps:
-      - name: Finished
-        run: |
-          pip install --upgrade coveralls
-          coveralls --finish
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
