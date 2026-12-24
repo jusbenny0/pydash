@@ -2230,7 +2230,7 @@ def union(array, *others):
     if not others:
         return uniq(array)
 
-    return uniq(flatten([array] + list(others)))
+    return uniq(_collect_union_elements((array, *others)))
 
 
 @t.overload
@@ -2274,7 +2274,7 @@ def union_by(array, *others, **kwargs):
 
     iteratee, others = parse_iteratee("iteratee", *others, **kwargs)
 
-    return uniq_by(flatten([array] + list(others)), iteratee=iteratee)
+    return uniq_by(_collect_union_elements((array, *others)), iteratee=iteratee)
 
 
 @t.overload
@@ -2318,9 +2318,24 @@ def union_with(array, *others, **kwargs):
     if not others:
         return uniq_with(array, comparator=kwargs.get("comparator"))
 
-    comparator, others = parse_iteratee("comparator", *others, **kwargs)
+    comparator = kwargs.get("comparator")
+    last_other = others[-1]
+    if comparator is None and (callable(last_other) or last_other is None):
+        comparator = last_other
+        others = others[:-1]
 
-    return uniq_with(flatten([array] + list(others)), comparator=comparator)
+    return uniq_with(_collect_union_elements((array, *others)), comparator=comparator)
+
+
+def _collect_union_elements(arrays):
+    """Collect items from top-level inputs, preserving any nested items."""
+    elements = []
+    for array in arrays:
+        if isinstance(array, Iterable):
+            elements.extend(array)
+        else:
+            elements.append(array)
+    return elements
 
 
 def uniq(array: t.Iterable[T]) -> t.List[T]:

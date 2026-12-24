@@ -1403,6 +1403,25 @@ def test_union_with(case, expected):
     assert _.union_with(*case) == expected
 
 
+@parametrize("union", [_.union, _.union_by, _.union_with])
+@parametrize(
+    "first, second, expected",
+    [
+        ([0], b"\x00\x01", [0, 1]),
+        (bytearray(b"\x01\x00\x01"), [2], [1, 0, 2]),
+        ("aba", ["b", "c"], ["a", "b", "c"]),
+        ([b"ab"], [b"ab", b"cd"], [b"ab", b"cd"]),
+    ],
+)
+def test_union_combines_sequence_elements(union, first, second, expected):
+    assert union(first, second) == expected
+
+
+@parametrize("union", [_.union, _.union_with])
+def test_union_combines_trailing_string_elements(union):
+    assert union(["a"], "ba") == ["a", "b"]
+
+
 @parametrize(
     "case,expected",
     [

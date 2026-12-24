@@ -6,6 +6,7 @@ Changelog
 Unreleased
 ----------
 
+- Combine the elements of strings, bytes and other iterable inputs in ``union``, ``union_by`` and ``union_with``, instead of treating the whole iterable as one element.
 - Pass the original parent object as the third argument to nested ``clone_deep_with`` customizers, consistent with ``clone_with``.
 - Compare identical builtin containers without recursing in ``is_equal``, so self-referential containers and shared cyclic children no longer raise ``RecursionError``.
 - Avoid converting integer widths to floats in ``pad``, so an empty padding pattern still returns the input unchanged at widths larger than the float range.
