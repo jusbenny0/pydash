@@ -1422,6 +1422,11 @@ def test_union_combines_trailing_string_elements(union):
     assert union(["a"], "ba") == ["a", "b"]
 
 
+@parametrize("union", [_.union, _.union_by, _.union_with])
+def test_union_preserves_scalar_inputs(union):
+    assert union([1], None, [2]) == [1, None, 2]
+
+
 @parametrize(
     "case,expected",
     [
